@@ -9,8 +9,14 @@ import { visit } from "unist-util-visit";
 const defaultPublicPath = join(process.cwd(), "public");
 
 export interface WithImageSizesOptions {
-	/** @default ["Figure"] */
-	components?: Array<string>;
+	/**
+	 * Components to add `width` and `height` attributes to. Either a list of component names, which read the image path
+	 * from their `src` attribute, or a map from component name to the attribute holding the image path, e.g.
+	 * `{ Figure: "src", ImageComparisonSlider: "left" }`.
+	 *
+	 * @default ["Figure"]
+	 */
+	components?: Array<string> | Record<string, string>;
 	/** @default "<rootDir>/public/" */
 	publicPath?: string;
 }
@@ -19,6 +25,14 @@ export const withImageSizes: Plugin<[WithImageSizesOptions], Root> = function wi
 	options = {},
 ) {
 	const { components = ["Figure"], publicPath = defaultPublicPath } = options;
+
+	const sourceAttributes = new Map(
+		Array.isArray(components)
+			? components.map((name) => {
+					return [name, "src"] as const;
+				})
+			: Object.entries(components),
+	);
 
 	return function transformer(tree, vfile) {
 		function getImagePath(src: unknown): string | null {
@@ -68,8 +82,10 @@ export const withImageSizes: Plugin<[WithImageSizesOptions], Root> = function wi
 			} else if (
 				node.type === "mdxJsxFlowElement" &&
 				node.name != null &&
-				components.includes(node.name)
+				sourceAttributes.has(node.name)
 			) {
+				const sourceAttribute = sourceAttributes.get(node.name);
+
 				if (
 					node.attributes.some((attribute) => {
 						return (
@@ -83,7 +99,7 @@ export const withImageSizes: Plugin<[WithImageSizesOptions], Root> = function wi
 				}
 
 				const attribute = node.attributes.find((attribute) => {
-					return attribute.type === "mdxJsxAttribute" && attribute.name === "src";
+					return attribute.type === "mdxJsxAttribute" && attribute.name === sourceAttribute;
 				});
 				const path = getImagePath(attribute?.value);
 				if (path == null) {

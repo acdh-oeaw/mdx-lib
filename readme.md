@@ -278,3 +278,10 @@ const createProcessor = createMdxProcessors((locale) => {
 
 export const compileMdx = createMdxCompiler(createProcessor, runtime, useMDXComponents);
 ```
+
+`withImageSizes` reads the image path from a component's `src` attribute. for components which use a
+different attribute, pass a map from component name to attribute name instead:
+
+```ts
+[withImageSizes, { components: { Figure: "src", ImageComparisonSlider: "left" } }],
+```
