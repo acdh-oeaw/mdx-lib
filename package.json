@@ -38,9 +38,7 @@
 		"format:fix": "oxfmt",
 		"lint:check": "oxlint",
 		"lint:fix": "oxlint --fix",
-		"prepare": "run-s setup",
 		"prepublishOnly": "run-s validate build",
-		"setup": "is-in-ci || lefthook install",
 		"test": "tsx --test --test-reporter spec",
 		"types:check": "tsc --noEmit",
 		"validate": "run-p format:check lint:check types:check test"
@@ -78,7 +76,6 @@
 		"@changesets/cli": "^3.1.0",
 		"@keystatic/core": "^0.6.10",
 		"@types/node": "^26.6.11",
-		"is-in-ci": "^2.0.0",
 		"lefthook": "^2.3.2",
 		"npm-run-all2": "^9.1.0",
 		"oxfmt": "^0.82.0",

@@ -276,9 +276,6 @@ importers:
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
-      is-in-ci:
-        specifier: ^2.0.0
-        version: 2.0.0
       lefthook:
         specifier: ^2.3.2
         version: 2.3.2
@@ -1534,11 +1531,6 @@ packages:
 
   is-hotkey@0.2.1:
     resolution: {integrity: sha512-r/T66LS/FY5o4Duw1rre/wMTngTuuRjzIqKioM/sWaqXcIBnCS5FIpqsoKIYox4nuWUR/aQL/d2PCdW4PFtQzw==}
-
-  is-in-ci@2.0.0:
-    resolution: {integrity: sha512-cFeerHriAnhrQSbpAxL37W1wcJKUUX07HyLWZCW1URJT/ra3GyUTzBgUnh24TMVfNTV2Hij2HLxkPHFZfOZy5w==}
-    engines: {node: '>=20'}
-    hasBin: true
 
   is-plain-obj@4.1.0:
     resolution: {integrity: sha512-+Pgi+vMuUNkJyExiMBt5IlFoMyKnr5zhJ4Uspz58WOhBF5QoIZkFyNHIbBAtHwzVAgk5RtndVNsDRN61/mmDqg==}
@@ -3558,8 +3550,6 @@ snapshots:
   is-hotkey@0.1.8: {}
 
   is-hotkey@0.2.1: {}
-
-  is-in-ci@2.0.0: {}
 
   is-plain-obj@4.1.0: {}
 
