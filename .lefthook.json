@@ -1,5 +1,5 @@
 {
-	"$schema": "https://www.schemastore.org/lefthook.json",
+	"$schema": "./node_modules/lefthook/schema.json",
 	"pre-commit": {
 		"piped": true,
 		"jobs": [
