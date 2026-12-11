@@ -57,7 +57,7 @@ export const withImageImports: Plugin<[WithImageImportsOptions], Root> = functio
 			}
 
 			if (node.type === "element" && node.tagName === "img") {
-				const path = getImagePath(node.properties["src"]);
+				const path = getImagePath(node.properties.src);
 				if (path == null) {
 					return;
 				}
@@ -82,12 +82,12 @@ export const withImageImports: Plugin<[WithImageImportsOptions], Root> = functio
 					},
 				});
 
-				const alt = node.properties["alt"];
+				const alt = node.properties.alt;
 				if (typeof alt === "string") {
 					attributes.push({ type: "mdxJsxAttribute", name: "alt", value: alt });
 				}
 
-				const title = node.properties["title"];
+				const title = node.properties.title;
 				if (typeof title === "string") {
 					attributes.push({ type: "mdxJsxAttribute", name: "title", value: title });
 				}

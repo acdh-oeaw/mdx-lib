@@ -20,15 +20,15 @@ export const withCustomHeadingIds: Plugin<[WithCustomHeadingIdsOptions], Root> =
 		return function transformer(tree) {
 			visit(tree, (node) => {
 				if (!isHeadingElement(node)) {
-					return;
+					return undefined;
 				}
-				if (node.properties["id"] != null) {
-					return;
+				if (node.properties.id != null) {
+					return undefined;
 				}
 
 				const lastChild = node.children.at(-1);
 				if (lastChild?.type !== "text") {
-					return;
+					return undefined;
 				}
 
 				const heading = lastChild.value;
@@ -37,10 +37,10 @@ export const withCustomHeadingIds: Plugin<[WithCustomHeadingIdsOptions], Root> =
 				 */
 				const match = regex.exec(heading);
 				if (match == null) {
-					return;
+					return undefined;
 				}
 
-				node.properties["id"] = match[1];
+				node.properties.id = match[1];
 
 				lastChild.value = heading.slice(0, match.index);
 
@@ -70,8 +70,8 @@ export const withCustomHeadingIds: Plugin<[WithCustomHeadingIdsOptions], Root> =
 
 				assert(id, `\`<${component}>\` has no \`id\` prop.`);
 
-				// eslint-disable-next-line @typescript-eslint/no-base-to-string
-				parent.properties["id"] ??= String(id);
+				// oxlint-disable-next-line typescript/no-base-to-string
+				parent.properties.id ??= String(id);
 
 				parent.children.splice(index, 1);
 

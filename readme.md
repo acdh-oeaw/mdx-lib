@@ -247,10 +247,10 @@ import {
 	withImageSizes,
 	withTableOfContents,
 } from "@acdh-ch/mdx-lib";
+import * as runtime from "react/jsx-runtime";
 import withHeadingIds from "rehype-slug";
 import withGfm from "remark-gfm";
 import withTypographicQuotes from "remark-smartypants";
-import * as runtime from "react/jsx-runtime";
 
 import { useMDXComponents } from "../../mdx-components";
 

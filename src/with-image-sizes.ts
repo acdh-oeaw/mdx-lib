@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { assert } from "@acdh-oeaw/lib";
@@ -63,22 +64,19 @@ export const withImageSizes: Plugin<[WithImageSizesOptions], Root> = function wi
 			}
 
 			if (node.type === "element" && node.tagName === "img") {
-				if (node.properties["height"] != null || node.properties["width"] != null) {
+				if (node.properties.height != null || node.properties.width != null) {
 					return;
 				}
 
-				const path = getImagePath(node.properties["src"]);
+				const path = getImagePath(node.properties.src);
 				if (path == null) {
 					return;
 				}
 
-				const { height, width } = imageSize(path);
-				if (height == null || width == null) {
-					return;
-				}
+				const { height, width } = imageSize(readFileSync(path));
 
-				node.properties["height"] = height;
-				node.properties["width"] = width;
+				node.properties.height = height;
+				node.properties.width = width;
 			} else if (
 				node.type === "mdxJsxFlowElement" &&
 				node.name != null &&
@@ -106,10 +104,7 @@ export const withImageSizes: Plugin<[WithImageSizesOptions], Root> = function wi
 					return;
 				}
 
-				const { height, width } = imageSize(path);
-				if (height == null || width == null) {
-					return;
-				}
+				const { height, width } = imageSize(readFileSync(path));
 
 				node.attributes.push({
 					type: "mdxJsxAttribute",
