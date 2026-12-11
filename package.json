@@ -1,30 +1,16 @@
 {
+	"$schema": "https://www.schemastore.org/package.json",
 	"name": "@acdh-oeaw/mdx-lib",
 	"version": "0.3.0",
 	"license": "MIT",
 	"repository": {
 		"url": "https://github.com/acdh-oeaw/mdx-lib"
 	},
-	"type": "module",
-	"engines": {
-		"node": ">=22"
-	},
-	"devEngines": {
-		"packageManager": {
-			"name": "pnpm",
-			"version": "^12.29.0",
-			"onFail": "download"
-		},
-		"runtime": {
-			"name": "node",
-			"version": "26.x",
-			"onFail": "download"
-		}
-	},
-	"sideEffects": false,
 	"files": [
 		"dist"
 	],
+	"type": "module",
+	"sideEffects": false,
 	"exports": {
 		".": "./dist/index.mjs",
 		"./with-custom-heading-ids": "./dist/with-custom-heading-ids.mjs",
@@ -91,5 +77,20 @@
 		"tsdown": "^0.23.9",
 		"tsx": "^4.23.15",
 		"typescript": "^7.0.2"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "^12.29.0",
+			"onFail": "download"
+		},
+		"runtime": {
+			"name": "node",
+			"version": "26.x",
+			"onFail": "download"
+		}
+	},
+	"engines": {
+		"node": ">=22"
 	}
 }
