@@ -1,5 +1,14 @@
 # @acdh-oeaw/mdx-lib
 
+## 0.4.0
+
+### Minor Changes
+
+- [#22](https://github.com/acdh-oeaw/mdx-lib/pull/22)
+  [`3ec1913`](https://github.com/acdh-oeaw/mdx-lib/commit/3ec19134e219784678ee9760d6599d85e7779625)
+  Thanks [@stefanprobst](https://github.com/stefanprobst)! - add subpath exports for each plugin,
+  e.g. `@acdh-oeaw/mdx-lib/with-footnotes`
+
 ## 0.3.0
 
 ### Minor Changes
