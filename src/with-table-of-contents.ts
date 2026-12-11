@@ -47,8 +47,8 @@ export const withTableOfContents: Plugin<[WithTableOfContentsOptions], Root> =
 						value: toString(element),
 					};
 
-					if (isNonEmptyString(element.properties["id"])) {
-						heading.id = element.properties["id"];
+					if (isNonEmptyString(element.properties.id)) {
+						heading.id = element.properties.id;
 					}
 
 					headings.push(heading);

@@ -32,7 +32,7 @@ export const withGfm: Plugin<[Options], Root> = function withGfm(options = {}) {
 	data.toMarkdownExtensions ??= [];
 
 	// @ts-expect-error: It's fine.
-	// eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+	// oxlint-disable-next-line typescript/no-unsafe-call, typescript/no-unsafe-member-access
 	data.micromarkExtensions.push(
 		gfmFootnote(),
 		gfmStrikethrough(options),
@@ -40,7 +40,7 @@ export const withGfm: Plugin<[Options], Root> = function withGfm(options = {}) {
 		gfmTaskListItem(),
 	);
 	// @ts-expect-error: It's fine.
-	// eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+	// oxlint-disable-next-line typescript/no-unsafe-call, typescript/no-unsafe-member-access
 	data.fromMarkdownExtensions.push(
 		gfmFootnoteFromMarkdown(),
 		gfmStrikethroughFromMarkdown(),
@@ -48,7 +48,7 @@ export const withGfm: Plugin<[Options], Root> = function withGfm(options = {}) {
 		gfmTaskListItemFromMarkdown(),
 	);
 	// @ts-expect-error: It's fine.
-	// eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+	// oxlint-disable-next-line typescript/no-unsafe-call, typescript/no-unsafe-member-access
 	data.toMarkdownExtensions.push(
 		gfmFootnoteToMarkdown(options),
 		gfmStrikethroughToMarkdown(),

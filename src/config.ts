@@ -7,6 +7,7 @@
  * }
  * ```
  */
+// oxlint-disable-next-line typescript/no-empty-interface -- augmented by consumers
 export interface MdxConfig {}
 
 export type Locale = MdxConfig extends { locales: string } ? MdxConfig["locales"] : string;

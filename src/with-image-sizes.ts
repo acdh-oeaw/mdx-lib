@@ -63,11 +63,11 @@ export const withImageSizes: Plugin<[WithImageSizesOptions], Root> = function wi
 			}
 
 			if (node.type === "element" && node.tagName === "img") {
-				if (node.properties["height"] != null || node.properties["width"] != null) {
+				if (node.properties.height != null || node.properties.width != null) {
 					return;
 				}
 
-				const path = getImagePath(node.properties["src"]);
+				const path = getImagePath(node.properties.src);
 				if (path == null) {
 					return;
 				}
@@ -77,8 +77,8 @@ export const withImageSizes: Plugin<[WithImageSizesOptions], Root> = function wi
 					return;
 				}
 
-				node.properties["height"] = height;
-				node.properties["width"] = width;
+				node.properties.height = height;
+				node.properties.width = width;
 			} else if (
 				node.type === "mdxJsxFlowElement" &&
 				node.name != null &&
