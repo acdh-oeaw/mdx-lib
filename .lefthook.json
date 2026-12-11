@@ -15,13 +15,5 @@
 				"stage_fixed": true
 			}
 		]
-	},
-	"pre-push": {
-		"jobs": [
-			{
-				"name": "validate",
-				"run": "pnpm run validate"
-			}
-		]
 	}
 }

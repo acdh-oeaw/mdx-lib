@@ -10,13 +10,17 @@
 		"node": ">=22"
 	},
 	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "^12.29.0",
+			"onFail": "download"
+		},
 		"runtime": {
 			"name": "node",
 			"version": "26.x",
 			"onFail": "download"
 		}
 	},
-	"packageManager": "pnpm@12.29.0",
 	"sideEffects": false,
 	"files": [
 		"dist"
@@ -42,9 +46,7 @@
 		"format:fix": "oxfmt",
 		"lint:check": "oxlint",
 		"lint:fix": "oxlint --fix",
-		"prepare": "run-s setup",
 		"prepublishOnly": "run-s validate build",
-		"setup": "is-in-ci || lefthook install",
 		"test": "tsx --test --test-reporter spec",
 		"types:check": "tsc --noEmit",
 		"validate": "run-p format:check lint:check types:check test"
@@ -81,7 +83,6 @@
 		"@changesets/changelog-github": "^2.0.1",
 		"@changesets/cli": "^3.1.0",
 		"@types/node": "^26.6.11",
-		"is-in-ci": "^2.0.0",
 		"lefthook": "^2.3.2",
 		"npm-run-all2": "^9.1.0",
 		"oxfmt": "^0.82.0",
