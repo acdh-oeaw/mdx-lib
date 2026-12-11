@@ -26,7 +26,7 @@ declare module "mdx/types" {
 	}
 }
 
-declare module "@acdh-ch/mdx-lib" {
+declare module "@acdh-oeaw/mdx-lib" {
 	export interface MdxConfig {
 		locales: "de" | "en";
 	}
@@ -60,7 +60,7 @@ create locale aware mdx compilers:
 ```ts
 // ./lib/mdx/compile-mdx.ts
 
-import { createMdxProcessors, run } from "@acdh-ch/mdx-lib";
+import { createMdxProcessors, run } from "@acdh-oeaw/mdx-lib";
 // import * as runtime from "astro/jsx-runtime";
 import * as runtime from "react/jsx-runtime";
 
@@ -87,6 +87,9 @@ note that in `astro` projects, you need to use the astro jsx runtime (`astro/jsx
 `elementAttributeNameCase` to "html".
 
 ## plugins
+
+all plugins are exported from the package root, and are also available from their own subpath, e.g.
+`import { withFootnotes } from "@acdh-oeaw/mdx-lib/with-footnotes"`.
 
 ### `with-custom-heading-ids`
 
@@ -246,7 +249,7 @@ import {
 	// withImageImports,
 	withImageSizes,
 	withTableOfContents,
-} from "@acdh-ch/mdx-lib";
+} from "@acdh-oeaw/mdx-lib";
 import * as runtime from "react/jsx-runtime";
 import withHeadingIds from "rehype-slug";
 import withGfm from "remark-gfm";
