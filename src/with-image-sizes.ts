@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { assert } from "@acdh-oeaw/lib";
@@ -72,10 +73,7 @@ export const withImageSizes: Plugin<[WithImageSizesOptions], Root> = function wi
 					return;
 				}
 
-				const { height, width } = imageSize(path);
-				if (height == null || width == null) {
-					return;
-				}
+				const { height, width } = imageSize(readFileSync(path));
 
 				node.properties.height = height;
 				node.properties.width = width;
@@ -106,10 +104,7 @@ export const withImageSizes: Plugin<[WithImageSizesOptions], Root> = function wi
 					return;
 				}
 
-				const { height, width } = imageSize(path);
-				if (height == null || width == null) {
-					return;
-				}
+				const { height, width } = imageSize(readFileSync(path));
 
 				node.attributes.push({
 					type: "mdxJsxAttribute",
