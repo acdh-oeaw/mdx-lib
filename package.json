@@ -22,10 +22,18 @@
 		"dist"
 	],
 	"exports": {
-		".": "./dist/index.js"
+		".": "./dist/index.mjs",
+		"./with-custom-heading-ids": "./dist/with-custom-heading-ids.mjs",
+		"./with-footnotes": "./dist/with-footnotes.mjs",
+		"./with-gfm": "./dist/with-gfm.mjs",
+		"./with-iframe-titles": "./dist/with-iframe-titles.mjs",
+		"./with-image-imports": "./dist/with-image-imports.mjs",
+		"./with-image-sizes": "./dist/with-image-sizes.mjs",
+		"./with-table-of-contents": "./dist/with-table-of-contents.mjs",
+		"./with-unwrapped-mdx-flow-content": "./dist/with-unwrapped-mdx-flow-content.mjs"
 	},
 	"scripts": {
-		"build": "tsup",
+		"build": "tsdown",
 		"changeset:add": "changeset add",
 		"changeset:status": "changeset status --verbose",
 		"ci:release": "changeset publish",
@@ -72,7 +80,6 @@
 		"@arethetypeswrong/core": "^0.18.5",
 		"@changesets/changelog-github": "^2.0.1",
 		"@changesets/cli": "^3.1.0",
-		"@keystatic/core": "^0.6.10",
 		"@types/node": "^26.6.11",
 		"is-in-ci": "^2.0.0",
 		"lefthook": "^2.3.2",
@@ -80,8 +87,8 @@
 		"oxfmt": "^0.82.0",
 		"oxlint": "^1.97.0",
 		"oxlint-tsgolint": "^7.0.2009",
-		"tsup": "^9.0.0",
+		"tsdown": "^0.23.9",
 		"tsx": "^4.23.15",
-		"typescript": "^6.0.3"
+		"typescript": "^7.0.2"
 	}
 }
